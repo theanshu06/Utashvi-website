@@ -13,10 +13,10 @@ import {
   Menu,
   MenuItem,
   Collapse,
+  Badge,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
@@ -24,10 +24,15 @@ import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import ComputerOutlinedIcon from "@mui/icons-material/ComputerOutlined";
 import BusinessCenterOutlinedIcon from "@mui/icons-material/BusinessCenterOutlined";
 import { Link as RouterLink } from "react-router-dom";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import LeadFormModal from "./LeadFormModal"; // ✅ Import the modal
+import { useCart } from "../shop/cartContext";
 
 const pages = [
   { name: "Home", path: "/" },
+  { name: "Stationery Store", path: "/shop" },
+  { name: "\u20B999 Store", path: "/shop?store=99" },
   {
     name: "Company",
     subPages: [
@@ -61,6 +66,7 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const appBarRef = useRef<HTMLElement>(null);
+  const { totalItems, openCart } = useCart();
 
   // ✅ Modal states
   const [leadModalOpen, setLeadModalOpen] = useState(false);
@@ -336,12 +342,40 @@ export default function Header() {
               )}
             </Box>
 
+            {/* 🛒 CART BUTTON — always visible */}
+            <IconButton
+              onClick={openCart}
+              aria-label="Open cart"
+              sx={{
+                color: "#ffffff",
+                mr: { xs: 1, md: 1.5 },
+                backgroundColor: "rgba(255,255,255,0.08)",
+                borderRadius: "10px",
+                p: 1,
+                "&:hover": { backgroundColor: "rgba(255,255,255,0.18)" },
+              }}
+            >
+              <Badge
+                badgeContent={totalItems}
+                sx={{
+                  "& .MuiBadge-badge": {
+                    backgroundColor: "#25D366",
+                    color: "#fff",
+                    fontWeight: 700,
+                    fontSize: "11px",
+                  },
+                }}
+              >
+                <ShoppingCartOutlinedIcon sx={{ fontSize: 24 }} />
+              </Badge>
+            </IconButton>
+
             {/* CTA BUTTON — only on md and larger */}
             <Button
               variant="contained"
-              endIcon={<ArrowForwardIcon sx={{ fontSize: 18 }} />}
+              endIcon={<StorefrontOutlinedIcon sx={{ fontSize: 18 }} />}
               component={RouterLink}
-              to="/contact#contact-form"
+              to="/shop"
               sx={{
                 display: { xs: "none", md: "flex" },
                 backgroundColor: "transparent",
@@ -363,7 +397,7 @@ export default function Header() {
                 transition: "all 0.3s ease",
               }}
             >
-              Get Started
+              Order Stationery
             </Button>
 
             {/* MOBILE ICON */}

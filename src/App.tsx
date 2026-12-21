@@ -1,13 +1,15 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import Header from './Component/Header';
-import StoreLaunchBanner from './Component/StoreLaunchBanner';
+import CartDrawer from './Component/CartDrawer';
+import { CartProvider } from './shop/CartProvider';
 import Home from './Pages/Home';
 import About from './Pages/About';
 import OurTeam from './Pages/OurTeam';
 import Projects from './Pages/Projects';
 import Services from './Pages/Services';
 import OfficeSupply from './Pages/OfficeSupply';
+import Shop from './Pages/Shop';
 import Contact from './Pages/Contact';
 import { Box } from '@mui/material';
 import Footer from './Component/Footer';
@@ -45,38 +47,43 @@ function App() {
   }, [location.pathname, location.hash]);
 
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        backgroundColor: '#000000',
-        position: 'relative',
-        width: '100%',
-        overflowX: 'hidden',
-      }}
-    >
-      <Header />
+    <CartProvider>
       <Box
         sx={{
+          minHeight: '100vh',
+          backgroundColor: '#000000',
           position: 'relative',
           width: '100%',
-          minHeight: 'calc(100vh - 72px)',
-          // pb: { xs: 10, sm:2 }, // Add padding bottom to prevent content from being hidden behind banner
-          backgroundColor: 'transparent',
+          overflowX: 'hidden',
         }}
       >
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/ourteam" element={<OurTeam />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/office-supply" element={<OfficeSupply />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        <Header />
+        <Box
+          sx={{
+            position: 'relative',
+            width: '100%',
+            minHeight: 'calc(100vh - 72px)',
+            backgroundColor: 'transparent',
+          }}
+        >
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/store" element={<Shop />} />
+            <Route path="/99-store" element={<Navigate to="/shop?store=99" replace />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/ourteam" element={<OurTeam />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/office-supply" element={<OfficeSupply />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </Box>
+        <Footer />
+        {/* The shopping cart panel, available on every page */}
+        <CartDrawer />
       </Box>
-      <Footer />
-      <StoreLaunchBanner />
-    </Box>
+    </CartProvider>
   );
 }
 
